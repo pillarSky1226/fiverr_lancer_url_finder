@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fiverr Lancer Checker</title>
+<link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+<header>
+  <img src="icons/icon32.png" alt="">
+  <div>
+    <h1>Fiverr Lancer Checker <span class="ver" id="ver"></span></h1>
+    <div class="sub">My time (PC): <b id="myTime">--:--</b> <span id="myTz"></span></div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat big"><b id="stOpen">0</b><span>Opened profiles</span></div>
+  <div class="stat"><b id="stOk" class="g">0</b><span>Match</span></div>
+  <div class="stat"><b id="stCand" class="b">0</b><span>Candidate</span></div>
+  <div class="stat"><b id="stNg" class="r">0</b><span>Rejected</span></div>
+  <div class="stat"><b id="stErr" class="o">0</b><span>Error</span></div>
+</div>
+<div id="dupNote" class="dup" hidden></div>
+
+<section class="card">
+  <h2>My requests</h2>
+
+  <div class="fieldlabel">Country (one at a time)</div>
+  <div class="row nowrap">
+    <select id="fCountry"></select>
+    <button id="btnAdd" class="mini" title="Add a country">+ Add</button>
+    <button id="btnDel" class="mini danger" title="Delete the selected country (only countries you added)" disabled>Delete</button>
+  </div>
+
+  <div id="addForm" class="addform" hidden>
+    <div class="fieldlabel">Add a new country</div>
+    <input id="newName" type="text" placeholder="Country name (exactly as Fiverr shows it)">
+    <div class="row">
+      <label>UTC from <input id="newMin" type="number" step="0.25" min="-12" max="14" placeholder="e.g. 1"></label>
+      <label>UTC to <input id="newMax" type="number" step="0.25" min="-12" max="14" placeholder="e.g. 2"></label>
+    </div>
+    <div class="row nowrap">
+      <button id="btnSaveNew" class="primary">Save</button>
+      <button id="btnCancelNew">Cancel</button>
+    </div>
+    <div id="addMsg" class="msg"></div>
+  </div>
+
+  <div id="tzBox" class="tz" hidden>
+    <div class="fieldlabel">Possible time zone for this country (auto-set, editable)</div>
+    <div class="row nowrap tzrow">
+      <span>UTC</span><input id="tzMin" type="number" step="0.25" min="-12" max="14">
+      <span>to UTC</span><input id="tzMax" type="number" step="0.25" min="-12" max="14">
+      <button id="btnResetTz" class="mini" hidden>Reset</button>
+    </div>
+    <div id="tzHint" class="hint"></div>
+  </div>
+
+  <div class="fieldlabel">Allowed time error (minutes)</div>
+  <input id="fTol" type="number" min="0" max="720" step="5" value="30">
+  <div class="hint tolhint">Lancer's local time is compared with the time expected for their country (from my PC time). If it is off by more than this, the lancer is rejected.</div>
+
+  <div class="fieldlabel">Number of reviews (the number in parentheses next to the rating)</div>
+  <div class="row nowrap revrow">
+    <input id="fRevMin" type="number" min="0" step="1" placeholder="from (min)">
+    <span>~</span>
+    <input id="fRevMax" type="number" min="0" step="1" placeholder="to (max)">
+  </div>
+  <div class="hint tolhint">Leave empty for any. 8.7k is read as 8700. If the number can't be read, the lancer becomes a candidate.</div>
+
+  <label class="chk"><input id="fHideVerified" type="checkbox" checked> Hide verified lancers (Top Rated / Vetted Pro)</label>
+
+  <details>
+    <summary>Extra filters (optional)</summary>
+    <label>Max time difference from my PC time (hours, empty = any)
+      <input id="fMaxDiff" type="number" min="0" max="24" step="0.5" placeholder="e.g. 3">
+    </label>
+    <div class="row">
+      <label>Lancer local time from <input id="fFrom" type="time"></label>
+      <label>to <input id="fTo" type="time"></label>
+    </div>
+  </details>
+
+  <label class="chk"><input id="fAuto" type="checkbox" checked> Auto-scan when a Fiverr tab finishes loading</label>
+</section>
+
+<div class="actions">
+  <button id="btnScan" class="primary">Scan opened tabs</button>
+  <button id="btnXls">Download .xls</button>
+</div>
+<label class="chk small"><input id="optOnlyMatch" type="checkbox"> Download matches + candidates only (exclude rejected)</label>
+
+<div id="summary" class="summary"></div>
+<div id="list"></div>
+
+<script src="sidepanel.js"></script>
+</body>
+</html>
